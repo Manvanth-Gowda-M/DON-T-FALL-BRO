@@ -1,0 +1,40 @@
+import "Physics.fcc" as Physics
+import "Player.fcc" as Player
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+// Verified Example: Spatial Trigger Zone
+graph BasicZoneTrigger {
+    _OwnerPlayer entity<Player>
+
+    event OnTriggerEnter(target entity<Entity>) {
+        if !HasComponent<Player>(target) {
+            return
+        }
+
+        var enteringPlayer entity<Player> = target as entity<Player>
+        OnPlayerEntered(enteringPlayer)
+    }
+
+    event OnTriggerLeave(target entity<Entity>) {
+        if !HasComponent<Player>(target) {
+            return
+        }
+
+        var leavingPlayer entity<Player> = target as entity<Player>
+        OnPlayerLeft(leavingPlayer)
+    }
+
+    func OnPlayerEntered(player entity<Player>) {
+        // Handle trigger entry logic
+    }
+
+    func OnPlayerLeft(player entity<Player>) {
+        // Handle trigger leave logic
+    }
+
+    func SetOwner(owner entity<Player>) {
+        _OwnerPlayer = owner
+    }
+}
+

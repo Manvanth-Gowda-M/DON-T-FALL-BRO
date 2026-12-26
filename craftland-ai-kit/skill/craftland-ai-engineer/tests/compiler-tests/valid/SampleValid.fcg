@@ -1,0 +1,21 @@
+import "StdLibrary.fcc" as StdLib
+import "Math.fcc" as Math
+import "Physics.fcc" as Physics
+import "Player.fcc" as Player
+import "EditorGenLib.fcc" as EditorLib
+
+// Clean compile test file
+graph SampleValid {
+    _Speed float = 10.0
+    _IsActive bool = true
+
+    event OnAwake() {
+        var testVec = Vector3{0.0, 1.0, 0.0}
+        var dist = Math.Vector3Magnitude(testVec)
+    }
+
+    func GetSpeed() float {
+        return _Speed
+    }
+}
+

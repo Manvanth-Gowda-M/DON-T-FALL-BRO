@@ -1,0 +1,87 @@
+import "Map.fcc" as Map
+import "List.fcc" as List
+import "Player.fcc" as Player
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+// Verified Example: Round & Objective Manager
+static graph RoundObjectiveManager {
+    STATUS_WAITING int = 0
+    STATUS_ACTIVE int = 1
+    STATUS_FINISHED int = 2
+
+    SCORE_TO_WIN int = 50
+    ROUND_DURATION_SECONDS int = 120
+
+    _CurrentStatus int = 0
+    _PlayerScores Map<UUID, int> = Map<UUID, int>{}
+    _CurrentTimerKey int = 0
+
+    event OnAwake() {
+        ResetRound()
+    }
+
+    event OnPlayerJoin(player entity<Player>) {
+        var uid = player<Player>.UserUID
+        if !Map.ContainKey(_PlayerScores, uid) {
+            _PlayerScores[uid] = 0
+        }
+    }
+
+    func StartRound() {
+        if _CurrentStatus == STATUS_ACTIVE {
+            return
+        }
+
+        _CurrentStatus = STATUS_ACTIVE
+        _CurrentTimerKey++
+        var localKey = _CurrentTimerKey
+        start RunRoundTimer(localKey, ROUND_DURATION_SECONDS)
+    }
+
+    async func RunRoundTimer(timerKey int, totalSeconds int) {
+        var remaining = totalSeconds
+
+        while remaining > 0 && _CurrentStatus == STATUS_ACTIVE {
+            wait WaitForMillisecond(1000)
+            if _CurrentTimerKey != timerKey {
+                return // Dropped stale timer
+            }
+            remaining--
+        }
+
+        if _CurrentStatus == STATUS_ACTIVE {
+            EndRound("Time Expired")
+        }
+    }
+
+    func AddScore(player entity<Player>, points int) {
+        if _CurrentStatus != STATUS_ACTIVE {
+            return
+        }
+
+        var uid = player<Player>.UserUID
+        var current = 0
+        if Map.ContainKey(_PlayerScores, uid) {
+            current = _PlayerScores[uid]
+        }
+
+        current += points
+        _PlayerScores[uid] = current
+
+        if current >= SCORE_TO_WIN {
+            EndRound("Target Score Reached")
+        }
+    }
+
+    func EndRound(reason string) {
+        _CurrentStatus = STATUS_FINISHED
+        _CurrentTimerKey++
+    }
+
+    func ResetRound() {
+        _CurrentStatus = STATUS_WAITING
+        _PlayerScores = Map<UUID, int>{}
+        _CurrentTimerKey++
+    }
+}

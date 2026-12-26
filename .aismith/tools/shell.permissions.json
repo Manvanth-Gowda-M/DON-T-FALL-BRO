@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "fileAccess": {
+    "read": {
+      "extraDirs": []
+    },
+    "write": {
+      "extraDirs": [],
+      "allowEditorAssets": false,
+      "allowMetaFiles": false
+    }
+  },
+  "tools": {
+    "apply_patch": {
+      "enabled": false,
+      "kind": "structured",
+      "policy": {}
+    },
+    "fccompile": {
+      "enabled": false,
+      "kind": "structured",
+      "policy": {}
+    },
+    "polyhaven": {
+      "enabled": false,
+      "kind": "structured",
+      "policy": {
+        "networkTermsAccepted": false
+      }
+    },
+    "web_fetch": {
+      "enabled": false,
+      "kind": "structured",
+      "policy": {
+        "allowedHttpHosts": [],
+        "allowLocalhost": false,
+        "allowCookies": false
+      }
+    },
+    "file-read": {
+      "enabled": false,
+      "kind": "shellCommand",
+      "policy": {}
+    },
+    "text-search": {
+      "enabled": false,
+      "kind": "shellCommand",
+      "policy": {}
+    },
+    "git": {
+      "enabled": false,
+      "kind": "shellCommand",
+      "policy": {
+        "allowedSubcommands": [
+          "status",
+          "diff",
+          "log",
+          "show"
+        ]
+      }
+    },
+    "rm": {
+      "enabled": false,
+      "kind": "shellCommand",
+      "policy": {}
+    },
+    "cp": {
+      "enabled": false,
+      "kind": "shellCommand",
+      "policy": {}
+    }
+  }
+}

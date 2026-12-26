@@ -1,0 +1,31 @@
+aism-record: 1
+type: meta
+id: dialog_1798285526808
+display-name: %E4%BA%86%E8%A7%A3%20Try%20to%20Drive%20%E7%94%B5%E8%84%91%E6%B8%B8%E6%88%8F
+created-at: 1798285526808
+updated-at: 1798285879969
+service-type: codex-agent
+model: gpt-6-astra
+reasoning-effort: high
+backend-runtime: codex-agent
+codex-thread-id: 01a2b22b-8bf4-7fe2-94f0-d15810ad9ecc
+message-count: 14
+memory-count: 0
+message-signature: 8a20d43a
+memory-signature: 811c9dc5
+deleted: false
+total-prompt-tokens: 987939
+total-completion-tokens: 5813
+total-tokens: 993752
+total-cache-hit-tokens: 827609
+call-count: 3
+max-context-tokens: 0
+last-prompt-tokens: 778351
+last-completion-tokens: 4859
+last-cache-hit-tokens: 701932
+last-cache-miss-tokens: 76419
+last-reasoning-tokens: 490
+last-total-tokens: 783210
+payload-bytes: 0
+
+

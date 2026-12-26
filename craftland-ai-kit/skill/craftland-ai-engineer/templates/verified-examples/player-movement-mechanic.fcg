@@ -1,0 +1,38 @@
+import "Math.fcc" as Math
+import "Physics.fcc" as Physics
+import "Playable.fcc" as Playable
+import "Player.fcc" as Player
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+// Verified Example: Movement Mechanic with Impulse & Bezier Interpolation
+graph PlayerMovementMechanic {
+    _DashForce float = 15.0
+    _IsDashing bool = false
+
+    func ApplyForwardImpulse(player entity<Player>, forwardVector Vector3) {
+        var normalizedDir = Math.Vector3Normalize(forwardVector)
+        var impulseVector = Vector3{normalizedDir.X * _DashForce, normalizedDir.Y * _DashForce, normalizedDir.Z * _DashForce}
+
+        // Apply impulse to player's character controller
+        Physics.AddMovementEffect(player as entity<Entity>, impulseVector, Vector3{0, 0, 0}, 0.5, 0.1, 1, 0)
+    }
+
+    func SmoothTranslateEntity(target entity<Entity>, destination Vector3, durationSeconds float) {
+        // Construct standard ease-out curve [0.0, 0.0, 0.58, 1.0]
+        var easeOutCurve = Playable.CreateCurve(List<float>{0.0, 0.0, 0.58, 1.0})
+        var currentPosition = target<Transform>.Position
+
+        Playable.CreateTween(
+            target,
+            Transform.Position,
+            currentPosition,
+            destination,
+            TweenStyle.Once,
+            easeOutCurve,
+            durationSeconds,
+            out var createdTween,
+            true,
+        )
+    }
+}

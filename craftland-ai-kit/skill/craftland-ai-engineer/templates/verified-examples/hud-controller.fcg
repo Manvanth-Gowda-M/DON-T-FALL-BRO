@@ -1,0 +1,40 @@
+import "Hud.fcc" as Hud
+import "Player.fcc" as Player
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+// Verified Example: Client HUD Controller with Widget Access
+[platform_client]
+graph ClientHUDController {
+    _UIEntity entity<CustomUI>
+    _ScoreDisplayLabel entity<UIWidgetLabel>
+    _ActionButton entity<UIWidgetButton>
+
+    event OnAwake() {
+        InitializeUI()
+    }
+
+    func InitializeUI() {
+        if _UIEntity != nil {
+            return
+        }
+
+        // Create Custom UI using registered EResUI asset enum
+        CreateCustomUIClient(out var uiEntity, EResUI.Wallet)
+        _UIEntity = uiEntity
+
+        // Set depth layer
+        _UIEntity<CustomUI>.Depth = HudDepth.Normal
+    }
+
+    func UpdateScore(newScore int) {
+        if _ScoreDisplayLabel != nil {
+            SetWidgetText(_ScoreDisplayLabel, "Points: " + (newScore as string))
+        }
+    }
+
+    func OnActionButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        // Handle client interaction
+    }
+}
+

@@ -1,0 +1,13 @@
+import "StdLibrary.fcc" as StdLib
+import "Math.fcc" as Math
+import "EditorGenLib.fcc" as EditorLib
+
+// Intentionally broken test file for diagnostic validation
+graph SampleInvalid {
+    var _Speed float = 10.0 // ERROR: var in graph body
+
+    event OnAwake() {
+        var testVec = Vector3(0.0, 1.0, 0.0) // ERROR: constructor call syntax
+    }
+}
+

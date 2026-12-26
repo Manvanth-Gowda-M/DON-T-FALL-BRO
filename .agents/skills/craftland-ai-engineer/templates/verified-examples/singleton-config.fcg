@@ -1,0 +1,36 @@
+import "CSVData.fcc" as CSVData
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+
+// Verified Example: Singleton Configuration Manager
+static graph SingletonConfigManager {
+    ROW_DATA int = 3
+
+    _BaseMoveSpeed float = 5.0
+    _RespawnDelaySeconds int = 5
+    _IsInitialized bool = false
+
+    event OnAwake() {
+        InitializeConfigs()
+    }
+
+    func InitializeConfigs() {
+        if _IsInitialized {
+            return
+        }
+
+        // CSV parsing using registered EResCSV enum member
+        _BaseMoveSpeed = ReadCSVCellByName(EResCSV.GlobalConfig, ROW_DATA, "PlayerMoveSpeed") as float
+        _RespawnDelaySeconds = ReadCSVCellByName(EResCSV.GlobalConfig, ROW_DATA, "PlayerHitInvulnerableTime") as int
+        _IsInitialized = true
+    }
+
+    func GetBaseMoveSpeed() float {
+        return _BaseMoveSpeed
+    }
+
+    func GetRespawnDelay() int {
+        return _RespawnDelaySeconds
+    }
+}
+
